@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pickpocket Papa — Hand-Inked Gothic Comedy Stealth × Orphanage Sim</title>
+  <meta name="description" content="Rebuild a 12-wing 4-season orphanage with dozens of chubby Purbies by day; stretch your rubber arm, topple champagne towers & outwit 8 mob bosses by night!">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="canonical" href="https://moyuziya.github.io/pickpocket-papa/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pickpocket Papa — Hand-Inked Gothic Comedy Stealth × Orphanage Sim">
+  <meta property="og:description" content="Raise a bustling family of Purbies across a 12-wing 4-season estate by day; outwit the Black Crow Syndicate with a stretchy rubber arm by night! 5 native languages.">
+  <meta property="og:url" content="https://moyuziya.github.io/pickpocket-papa/">
+  <meta property="og:image" content="https://moyuziya.github.io/pickpocket-papa/assets/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://moyuziya.github.io/pickpocket-papa/assets/og-cover.jpg">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="home" data-root-prefix="">
+  <canvas id="mote-canvas" aria-hidden="true"></canvas>
+  <div class="site-shell">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="./" data-route-link>
+          <img src="assets/app-icon.png" alt="Pickpocket Papa App Icon">
+          <span data-i18n="brand_name">Pickpocket Papa</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="#features" data-i18n="nav_features">Features</a>
+          <a href="#wardrobe" data-i18n="nav_wardrobe">Wardrobe</a>
+          <a href="#purbies" data-i18n="nav_purbies">Purbies</a>
+          <a href="#gallery" data-i18n="nav_gallery">Gallery</a>
+          <a href="press/" data-route-link data-i18n="nav_press">Press Kit</a>
+          <a href="support/" data-route-link data-i18n="nav_support">Support</a>
+        </nav>
+        <div class="topbar-controls">
+          <button id="audio-toggle" class="audio-pill" type="button" aria-pressed="false">
+            <span aria-hidden="true">♪</span>
+            <span id="audio-toggle-label" data-i18n="audio_off">Play OST</span>
+          </button>
+          <select id="ost-select" class="ost-select" aria-label="Soundtrack Track">
+            <option value="ost_title" data-i18n="ost_title">Main Theme · Old Oak</option>
+            <option value="ost_autumn" data-i18n="ost_autumn">Autumn Courtyard Waltz</option>
+            <option value="ost_opera" data-i18n="ost_opera">Midnight Opera Stealth</option>
+            <option value="ost_vault" data-i18n="ost_vault">Syndicate Vault Chase</option>
+          </select>
+          <div class="lang-switcher" role="group" aria-label="Language Switcher">
+            <button class="lang-btn" type="button" data-lang="zh-Hans">简中</button>
+            <button class="lang-btn" type="button" data-lang="en">EN</button>
+            <button class="lang-btn" type="button" data-lang="ko">한국어</button>
+            <button class="lang-btn" type="button" data-lang="ja">日本語</button>
+            <button class="lang-btn" type="button" data-lang="zh-Hant">繁中</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="eyebrow" data-i18n="hero_eyebrow">HAND-INKED GOTHIC COMEDY STEALTH · FULL 1.0</div>
+            <h1 data-i18n="hero_h1">Raise a Crowd of Purbies by Day. Outwit the Mob by Night.</h1>
+            <p class="hero-sub" data-i18n="hero_sub">Zero brawls, 100% sleight-of-hand heart! Retired tailor Barton staffs a 12-wing 4-season orphanage with dozens of chubby purple Purbies by day, then stretches his rubber arm across 12 extravagant mobster venues by night.</p>
+
+            <div class="metric-strip">
+              <div class="metric-pill"><strong data-i18n="m1_val">12 Venues</strong><span data-i18n="m1_lbl">5-Act Story · 8 Mob Bosses</span></div>
+              <div class="metric-pill"><strong data-i18n="m2_val">12 Wings</strong><span data-i18n="m2_lbl">48 Tiers · 4 Living Seasons</span></div>
+              <div class="metric-pill"><strong data-i18n="m3_val">195 Tracks</strong><span data-i18n="m3_lbl">Dynamic Acoustic OST & Foley</span></div>
+              <div class="metric-pill"><strong data-i18n="m4_val">5 Languages</strong><span data-i18n="m4_lbl">EN · 简中 · 繁中 · 한국어 · 日本語</span></div>
+            </div>
+
+            <div class="cta-row">
+              <div class="channel-wrap">
+                <button class="cta-planned" type="button" aria-describedby="pop-ios" data-planned-pt="128446670" data-planned-ct="papa_site_hero_ios" data-planned-mt="8">
+                  <span data-i18n="cta_ios">App Store (iOS)</span>
+                  <span class="planned-badge" data-i18n="planned_badge">Planned Channel</span>
+                </button>
+                <div id="pop-ios" class="channel-popover" role="tooltip" data-i18n="cta_ios_pop">Full 1.0 iOS edition is finalizing App Store launch prep.</div>
+              </div>
+              <div class="channel-wrap">
+                <button class="cta-planned" type="button" aria-describedby="pop-steam" data-planned-ct="papa_site_hero_steam">
+                  <span data-i18n="cta_steam">Steam (PC)</span>
+                  <span class="planned-badge" data-i18n="planned_badge">Planned Channel</span>
+                </button>
+                <div id="pop-steam" class="channel-popover" role="tooltip" data-i18n="cta_steam_pop">Steam Free Demo and Full 1.0 PC release are finalizing storefront review.</div>
+              </div>
+              <a class="cta-secondary" href="press/" data-route-link data-i18n="cta_press">Explore Press Kit</a>
+            </div>
+          </div>
+
+          <div class="theater-card">
+            <video id="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/key-art.jpg">
+              <source src="assets/preview_trailer.mp4" type="video/mp4">
+            </video>
+            <div class="theater-bar">
+              <span data-i18n="video_caption">100% Real-Metal Gameplay · Peak Action from Frame 1</span>
+              <button id="video-mute-btn" class="video-ctrl-btn" type="button" data-i18n="video_unmute">Unmute Trailer</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2 data-i18n="feat_h2">Zero-Combat Slapstick Stealth Meets Cozy Estate Management</h2>
+            <p data-i18n="feat_p">Every heist mixes nimble rhythm timing, runaway champagne towers, and heartwarming family charm.</p>
+          </div>
+          <div class="feature-grid">
+            <article class="card"><span class="card-tag" data-i18n="f1_tag">CORE FEEL</span><h3 data-i18n="f1_h">Rubber Arm · Double-Dip · Sleight Fever</h3><p data-i18n="f1_p"></p></article>
+            <article class="card"><span class="card-tag" data-i18n="f2_tag">LIVE CHASES</span><h3 data-i18n="f2_h">Real Mob Pursuits & Champagne Dominoes</h3><p data-i18n="f2_p"></p></article>
+            <article class="card"><span class="card-tag" data-i18n="f3_tag">WORKFORCE</span><h3 data-i18n="f3_h">12-Wing 4-Season Estate × Busy Purbies</h3><p data-i18n="f3_p"></p></article>
+            <article class="card"><span class="card-tag" data-i18n="f4_tag">5-ACT FINALE</span><h3 data-i18n="f4_h">12 Handcrafted Venues × 8 Mob Bosses</h3><p data-i18n="f4_p"></p></article>
+            <article class="card"><span class="card-tag" data-i18n="f5_tag">REPLAYABILITY</span><h3 data-i18n="f5_h">16 Decrees × 27 Tricks × Heat 0–10</h3><p data-i18n="f5_p"></p></article>
+            <article class="card"><span class="card-tag" data-i18n="f6_tag">STORYBOOK CRAFT</span><h3 data-i18n="f6_h">Copper-Ink Art × 5 Native Languages</h3><p data-i18n="f6_p"></p></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="wardrobe" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2 data-i18n="ward_h2">Papa Barton's 6 Hand-Inked Tailor Outfits</h2>
+            <p data-i18n="ward_p">All 6 unlockable outfits are tailored strictly for Barton while Purbies stay 100% pure.</p>
+          </div>
+          <div class="wardrobe-shell">
+            <div class="wardrobe-stage">
+              <img id="skin-preview-img" src="assets/skins/tailor_classic.png" alt="Barton Tailor Outfit">
+              <h3 id="skin-preview-name" style="margin:12px 0 4px; color:var(--brass-bright);">Old Oak Tailor Vest</h3>
+              <span id="skin-preview-unlock" class="planned-badge">Default Outfit</span>
+            </div>
+            <div>
+              <p id="skin-preview-desc" style="margin-top:0; color:var(--cream); font-size:1.02rem;"></p>
+              <div id="skin-list" class="skin-grid"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="purbies" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2 data-i18n="purby_h2">Audition All 8 Mischievous Purby Forms</h2>
+            <p data-i18n="purby_p">Click any Purby to hear its voice or ring the Brass Dinner Bell!</p>
+          </div>
+          <div class="purby-toolbar">
+            <button id="dinner-bell-btn" class="bell-btn" type="button" data-i18n="bell_btn">Ring the Brass Dinner Bell! (Cheer Wave)</button>
+          </div>
+          <div id="purby-grid" class="purby-grid"></div>
+        </div>
+      </section>
+
+      <section id="gallery" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2 data-i18n="gal_h2">100% Live Real-Metal Gameplay Gallery</h2>
+            <p data-i18n="gal_p">Click any capture to inspect at full resolution.</p>
+          </div>
+          <div id="gallery-grid" class="gallery-grid"></div>
+        </div>
+      </section>
+
+      <section id="studio" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2 data-i18n="xpromo_h2">More Indie Worlds from Our Studio</h2>
+            <p data-i18n="xpromo_p">Handcrafted cross-platform apps and games by Moyuziya Studio:</p>
+          </div>
+          <div class="xpromo-grid">
+            <article class="xpromo-card">
+              <div>
+                <h3 data-i18n="xpromo_sl_h">Stacking Legends</h3>
+                <p data-i18n="xpromo_sl_p">Hand-painted fantasy tower-stacking roguelite defense.</p>
+              </div>
+              <div class="xpromo-actions">
+                <a class="btn-mini primary" href="https://apps.apple.com/app/apple-store/id6821849449?pt=128446670&ct=papa_site_xpromo_sl&mt=8" target="_blank" rel="noopener noreferrer" data-i18n="btn_appstore">App Store</a>
+                <a class="btn-mini" href="https://moyuziya.github.io/stacking-legends/" target="_blank" rel="noopener noreferrer" data-i18n="btn_official">Official Site</a>
+              </div>
+            </article>
+            <article class="xpromo-card">
+              <div>
+                <h3 data-i18n="xpromo_to_h">Takeout Odyssey</h3>
+                <p data-i18n="xpromo_to_p">High-speed slapstick urban courier adventure.</p>
+              </div>
+              <div class="xpromo-actions">
+                <a class="btn-mini primary" href="https://apps.apple.com/app/apple-store/id6801539545?pt=128446670&ct=papa_site_xpromo_to&mt=8" target="_blank" rel="noopener noreferrer" data-i18n="btn_appstore">App Store</a>
+                <a class="btn-mini" href="https://moyuziya.github.io/takeout-odyssey/" target="_blank" rel="noopener noreferrer" data-i18n="btn_official">Official Site</a>
+              </div>
+            </article>
+            <article class="xpromo-card">
+              <div>
+                <h3 data-i18n="xpromo_wi_h">Worthii — Cost-Per-Use Ledger</h3>
+                <p data-i18n="xpromo_wi_p">Calm, minimal daily-cost and personal belongings tracker.</p>
+              </div>
+              <div class="xpromo-actions">
+                <a class="btn-mini primary" href="https://apps.apple.com/app/apple-store/id6758259130?pt=128446670&ct=papa_site_xpromo_wi&mt=8" target="_blank" rel="noopener noreferrer" data-i18n="btn_appstore">App Store</a>
+                <a class="btn-mini" href="https://moyuziya.github.io/worthii-legal/" target="_blank" rel="noopener noreferrer" data-i18n="btn_official">Official Site</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div>
+          <strong style="color:var(--brass-bright); font-size:1.05rem;" data-i18n="brand_name">Pickpocket Papa</strong>
+          <p style="margin:6px 0 0; color:var(--muted); font-size:0.86rem;" data-i18n="footer_copy">© 2026 Moyuziya Studio · Pickpocket Papa.</p>
+          <div class="social-row">
+            <a class="social-pill" href="https://github.com/moyuziya" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="social-pill" href="https://www.youtube.com/channel/UC5tWTm619l36cYNG2BTCDPg" target="_blank" rel="noopener noreferrer">YouTube</a>
+            <a class="social-pill" href="https://space.bilibili.com/38190304" target="_blank" rel="noopener noreferrer">Bilibili</a>
+            <a class="social-pill" href="https://www.tiktok.com/@yumo_ai_lab" target="_blank" rel="noopener noreferrer">TikTok</a>
+            <a class="social-pill" href="mailto:moyuziya@163.com">moyuziya@163.com</a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="press/" data-route-link data-i18n="nav_press">Press Kit</a>
+          <a href="privacy/" data-route-link data-i18n="nav_privacy">Privacy</a>
+          <a href="support/" data-route-link data-i18n="nav_support">Support</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image Preview">
+    <button id="lb-close" class="lightbox-close" type="button">✕ Close</button>
+    <div class="lightbox-inner">
+      <img id="lb-img" src="" alt="Gameplay Screenshot">
+      <p id="lb-cap" style="color:var(--cream); margin:0;"></p>
+    </div>
+  </div>
+
+  <script src="assets/i18n.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
