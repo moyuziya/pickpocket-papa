@@ -10,12 +10,38 @@
   function normalizeLang(raw) {
     if (!raw) return null;
     const s = String(raw).trim().toLowerCase().replace(/_/g, "-");
-    if (s === "zh-hant" || s === "zh-tw" || s === "zh-hk" || s === "zh-mo" || s.includes("hant")) return "zh-Hant";
-    if (s.startsWith("zh")) return "zh-Hans";
-    if (s.startsWith("ko")) return "ko";
-    if (s.startsWith("ja")) return "ja";
-    if (s.startsWith("en")) return "en";
+    if (!s) return null;
+    if (s === "hant" || s === "tw" || s === "hk" || s === "mo") return "zh-Hant";
+    if (s === "hans" || s === "cn" || s === "sg") return "zh-Hans";
+    if (s === "jp") return "ja";
+    if (s === "kr") return "ko";
+    if (s === "zh" || s.startsWith("zh-")) {
+      const parts = s.split("-");
+      if (parts.includes("hant") || parts.includes("tw") || parts.includes("hk") || parts.includes("mo")) return "zh-Hant";
+      return "zh-Hans";
+    }
+    if (s === "ko" || s.startsWith("ko-")) return "ko";
+    if (s === "ja" || s.startsWith("ja-")) return "ja";
+    if (s === "en" || s.startsWith("en-")) return "en";
     return null;
+  }
+
+  function hasExplicitLangOverride() {
+    const params = new URLSearchParams(window.location.search);
+    if (normalizeLang(params.get("lang"))) return true;
+    try {
+      if (normalizeLang(localStorage.getItem(STORAGE_KEY))) return true;
+    } catch (_) {}
+    return false;
+  }
+
+  function detectNavigatorLang() {
+    const navs = Array.isArray(navigator.languages) && navigator.languages.length ? navigator.languages : [navigator.language];
+    for (const n of navs) {
+      const m = normalizeLang(n);
+      if (m) return m;
+    }
+    return "en";
   }
 
   function detectInitialLang() {
@@ -26,12 +52,7 @@
       const saved = normalizeLang(localStorage.getItem(STORAGE_KEY));
       if (saved) return saved;
     } catch (_) {}
-    const navs = Array.isArray(navigator.languages) && navigator.languages.length ? navigator.languages : [navigator.language];
-    for (const n of navs) {
-      const m = normalizeLang(n);
-      if (m) return m;
-    }
-    return "en";
+    return detectNavigatorLang();
   }
 
   let currentLang = detectInitialLang();
@@ -131,22 +152,31 @@
       const k = el.getAttribute("data-i18n");
       if (dict[k] !== undefined) el.textContent = dict[k];
     });
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+      const k = el.getAttribute("data-i18n-aria");
+      if (dict[k] !== undefined) el.setAttribute("aria-label", dict[k]);
+    });
+    document.querySelectorAll(".social-copy-pill.copied").forEach((btn) => {
+      btn.classList.remove("copied");
+    });
     document.querySelectorAll(".lang-btn").forEach((b) => {
       const on = b.dataset.lang === currentLang;
       b.classList.toggle("active", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
     // Propagate ?lang= to internal route links cleanly if manual or explicit query
+    const explicit = hasExplicitLangOverride();
     document.querySelectorAll("a[data-route-link]").forEach((a) => {
       const baseHref = a.getAttribute("data-base-href") || a.getAttribute("href");
       a.setAttribute("data-base-href", baseHref);
-      a.setAttribute("href", baseHref + "?lang=" + encodeURIComponent(currentLang));
+      a.setAttribute("href", explicit ? (baseHref + "?lang=" + encodeURIComponent(currentLang)) : baseHref);
     });
     updateAudioBtnLabel();
     updateVideoMuteBtn();
     renderWardrobe();
     renderPurbies();
     renderGallery();
+    window.dispatchEvent(new CustomEvent("studio-portfolio:lang", { detail: currentLang }));
   }
 
   function renderWardrobe() {
@@ -359,6 +389,60 @@
         if (lb) lb.classList.remove("open");
         document.querySelectorAll(".channel-wrap.open").forEach((w) => w.classList.remove("open"));
       }
+    });
+
+    // Wire 1-click copy social chips (e.g., Douyin ID)
+    document.querySelectorAll(".social-copy-pill[data-copy-text]").forEach((btn) => {
+      let resetTimer = null;
+      btn.addEventListener("click", () => {
+        const text = btn.getAttribute("data-copy-text") || "";
+        if (!text) return;
+        playSfx("sfx_click.m4a");
+        const finishCopy = () => {
+          const dict = I18N.data[currentLang] || I18N.data.en;
+          const lbl = btn.querySelector("[data-i18n='social_douyin']") || btn;
+          lbl.textContent = dict.social_douyin_copied || ("Copied: " + text);
+          btn.classList.add("copied");
+          if (resetTimer) clearTimeout(resetTimer);
+          resetTimer = setTimeout(() => {
+            const curDict = I18N.data[currentLang] || I18N.data.en;
+            lbl.textContent = curDict.social_douyin || ("Douyin · " + text);
+            btn.classList.remove("copied");
+          }, 2200);
+        };
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(finishCopy).catch(() => {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); } catch (_) {}
+            document.body.removeChild(ta);
+            finishCopy();
+          });
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (_) {}
+          document.body.removeChild(ta);
+          finishCopy();
+        }
+      });
+    });
+
+    // React live to OS/browser language changes when neither ?lang= nor manual localStorage is set
+    window.addEventListener("languagechange", () => {
+      if (hasExplicitLangOverride()) return;
+      const next = detectNavigatorLang();
+      if (next !== currentLang) applyLanguage(next, false);
     });
 
     applyLanguage(currentLang, false);
