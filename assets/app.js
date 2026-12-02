@@ -400,13 +400,14 @@
         playSfx("sfx_click.m4a");
         const finishCopy = () => {
           const dict = I18N.data[currentLang] || I18N.data.en;
-          const lbl = btn.querySelector("[data-i18n='social_douyin']") || btn;
-          lbl.textContent = dict.social_douyin_copied || ("Copied: " + text);
+          const lbl = btn.querySelector("[data-i18n]") || btn;
+          const i18nKey = lbl.getAttribute("data-i18n") || "social_douyin";
+          lbl.textContent = dict[i18nKey + "_copied"] || ("Copied: " + text);
           btn.classList.add("copied");
           if (resetTimer) clearTimeout(resetTimer);
           resetTimer = setTimeout(() => {
             const curDict = I18N.data[currentLang] || I18N.data.en;
-            lbl.textContent = curDict.social_douyin || ("Douyin · " + text);
+            lbl.textContent = curDict[i18nKey] || text;
             btn.classList.remove("copied");
           }, 2200);
         };
