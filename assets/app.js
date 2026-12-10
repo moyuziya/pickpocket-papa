@@ -133,6 +133,21 @@
     btn.textContent = vid.muted ? dict.video_unmute : dict.video_mute;
   }
 
+  function syncHeroVideoLocale() {
+    const vid = document.getElementById("hero-video");
+    if (!vid) return;
+    const isZH = currentLang === "zh-Hans" || currentLang === "zh-Hant";
+    const wantSrc = prefix + (isZH ? "assets/preview_trailer_zh.mp4" : "assets/preview_trailer.mp4");
+    const srcEl = vid.querySelector("source");
+    const curSrc = srcEl ? srcEl.getAttribute("src") : vid.getAttribute("src");
+    if (curSrc !== wantSrc) {
+      if (srcEl) srcEl.setAttribute("src", wantSrc);
+      else vid.setAttribute("src", wantSrc);
+      vid.load();
+      vid.play().catch(() => {});
+    }
+  }
+
   function applyLanguage(lang, isManual) {
     currentLang = I18N.supported.includes(lang) ? lang : "en";
     if (isManual) {
@@ -173,6 +188,7 @@
     });
     updateAudioBtnLabel();
     updateVideoMuteBtn();
+    syncHeroVideoLocale();
     renderWardrobe();
     renderPurbies();
     renderGallery();

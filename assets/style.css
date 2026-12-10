@@ -639,7 +639,7 @@ img, video { max-width: 100%; display: block; }
   .prose-card { padding: 20px; }
   .topbar-inner { gap: 8px; }
   .nav-links { gap: 8px 10px; font-size: 0.82rem; }
-  .ost-select { max-width: 170px; font-size: 0.76rem; }
+  .ost-select { max-width: 215px; font-size: 0.74rem; }
   .lang-switcher { max-width: 100%; flex-wrap: wrap; }
   .cta-planned, .cta-secondary { width: 100%; justify-content: center; }
   .channel-wrap { width: 100%; }
