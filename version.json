@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "product": "Pickpocket Papa",
+  "updated_at_utc": "2026-12-10T09:15:00Z",
+  "channels": {
+    "ios": {
+      "latest_version": "1.0.0",
+      "min_supported_version": "1.0.0",
+      "store_url": "https://moyuziya.github.io/pickpocket-papa/",
+      "release_notes": {
+        "zh-Hans": [
+          "首发完整版 1.0：包含 5 幕 12 座夜场、12 座庄园翼楼（48 阶）与 8 大非战斗首领。",
+          "收录 6 套巴顿绅士礼服、16 道密令 × 27 招秘技、每日种子挑战、热度 H0–H10 与五语原生精译。",
+          "原生 iPhone 与 iPad 触屏操控优化，支持手柄自动切换与色盲友好斜纹视野。"
+        ],
+        "en": [
+          "Full 1.0 Launch: Complete 5-Act campaign, 12 venues, 12 estate wings (48 tiers) & 8 non-combat bosses.",
+          "Includes 6 Barton tailor outfits, 16 Decrees × 27 Pocket Tricks, Daily Seeded Heists, Heat 0–10 & 5 native languages.",
+          "Tuned native iPhone & iPad touch controls with automatic controller switching & colorblind-safe vision cones."
+        ],
+        "ko": [
+          "정식 1.0 출시: 완전 5막 스토리, 12개 무대, 12개 건물 48단계 및 8대 비전투 보스 수록.",
+          "바튼 맞춤 의상 6벌, 16밀령 × 27비기, 일일 시드 챌린지, 열기 H0–H10 및 5개 국어 현지화.",
+          "iPhone·iPad 터치 조작 최적화, 컨트롤러 자동 인식 및 색약 배려 시야선 지원."
+        ],
+        "ja": [
+          "完全版 1.0 リリース：全5幕ストーリー、12会場、12施設48段階、8体の非戦闘ボスを収録。",
+          "バートン礼装6着、16密令×27秘技、日替わりシード、ヒート0〜10、5言語ネイティブ対応。",
+          "iPhone・iPad向けタッチ操作の最適化とコントローラー自動切替・色覚サポート視界を搭載。"
+        ],
+        "zh-Hant": [
+          "首發完整版 1.0：收錄 5 幕 12 座夜場、12 座莊園翼樓（48 階）與 8 大非戰鬥首領。",
+          "包含 6 套巴頓紳士禮服、16 道密令 × 27 招秘技、每日種子挑戰、熱度 H0–H10 與五語原生精譯。",
+          "原生 iPhone 與 iPad 觸控操作最佳化，支援手把自動切換與色盲友善斜紋視野。"
+        ]
+      }
+    },
+    "steam": {
+      "latest_version": "1.0.0",
+      "min_supported_version": "1.0.0",
+      "store_url": "https://moyuziya.github.io/pickpocket-papa/",
+      "release_notes": {
+        "zh-Hans": [
+          "Steam 完整版 1.0：键鼠与 Xbox / PlayStation / Switch 手柄原生 HUD 自动切换。",
+          "完整包含 5 幕 12 场 8 首领、12 座庄园翼楼 48 阶、40 段紫蛋羁绊与 50 枚荣誉勋章。",
+          "支持 16 道密令 × 27 招秘技、热度 H0–H10、每日全球种子与无尽黑鸦之夜。"
+        ],
+        "en": [
+          "Steam Full 1.0 Launch: Dedicated Keyboard & Xbox/PlayStation/Switch Gamepad HUD.",
+          "Includes all 5 Acts, 12 venues, 8 non-combat bosses, 12 estate wings (48 tiers), 40 Purby bonds & 50 Honor Medals.",
+          "Features 16 Decrees × 27 Pocket Tricks, Heat 0–10, Daily Seeded Heists & Endless Syndicate Night."
+        ],
+        "ko": [
+          "Steam 정식 1.0 출시: 키보드 및 Xbox·PlayStation·Switch 패드 전용 HUD 자동 전환.",
+          "완전 5막 12개 무대, 8대 보스, 12개 건물 48단계, 40편의 인연 및 50개 업적 수록.",
+          "16밀령 × 27비기, 열기 H0–H10, 일일 시드 챌린지 및 무한 모드 완벽 지원."
+        ],
+        "ja": [
+          "Steam 完全版 1.0 リリース：キーボード＆各種コントローラー専用HUDへ自動切替。",
+          "全5幕12会場・8ボス・12施設48段階・40の絆エピソード・栄誉勲章50種を完全収録。",
+          "16密令×27秘技・ヒート0〜10・日替わりシード挑戦・エンドレス夜会を収録。"
+        ],
+        "zh-Hant": [
+          "Steam 完整版 1.0：鍵鼠與 Xbox／PlayStation／Switch 手把原生 HUD 自動切換。",
+          "完整收錄 5 幕 12 場 8 首領、12 座莊園翼樓 48 階、40 段紫蛋羈絆與 50 枚榮譽勳章。",
+          "支援 16 道密令 × 27 招秘技、熱度 H0–H10、每日全球種子與無盡黑鴉之夜。"
+        ]
+      }
+    },
+    "steam_demo": {
+      "latest_version": "1.0.0",
+      "min_supported_version": "1.0.0",
+      "store_url": "https://moyuziya.github.io/pickpocket-papa/",
+      "release_notes": {
+        "zh-Hans": [
+          "Steam 免费试玩版 1.0：完整第一幕（黑港码头 + 黑鸦庄园舞会 + 执事官首领战，约 45–55 分钟）。",
+          "新增黑鸦庄园舞会可重玩 3 大流派秘技抽选与第一幕密令抢先体验。",
+          "所有金币、翼楼、紫蛋与 6 枚勋章 100% 无缝继承至正式版。"
+        ],
+        "en": [
+          "Steam Free Demo 1.0: Complete Act I (Black Harbor + Raven Manor Gala + Bailiff Boss, 45–55 min).",
+          "Adds replayable 3-archetype Pocket Trick drafts & Act I Decree sampler on every Gala raid.",
+          "Every coin, wing, Purby & medal carries over 100% seamlessly into the Full Game."
+        ],
+        "ko": [
+          "Steam 무료 체험판 1.0: 제1막 완전 수록(검은 항구 + 까마귀 무도회 + 집달관 보스, 45~55분).",
+          "무도회마다 3대 유파 비기 카드와 1막 밀령을 반복 체험할 수 있도록 확장.",
+          "골드·건물·보라알·훈장 모두 정식판에 100% 그대로 계승됩니다."
+        ],
+        "ja": [
+          "Steam 無料体験版 1.0：第一幕まるごと収録（黒港＋黒鴉舞踏会＋執達吏ボス・約45〜55分）。",
+          "舞踏会ごとに3流派の秘技ドラフト＆第一幕密令を繰り返し試遊可能。",
+          "資金・施設・パービー・勲章は製品版へ100%引き継ぎ対応。"
+        ],
+        "zh-Hant": [
+          "Steam 免費試玩版 1.0：完整第一幕（黑港碼頭＋黑鴉莊園舞會＋執事官首領戰，約 45–55 分鐘）。",
+          "新增黑鴉莊園舞會可重玩三大流派秘技抽選與第一幕密令體驗。",
+          "所有金幣、翼樓、紫蛋與 6 枚勳章 100% 無縫繼承至正式版。"
+        ]
+      }
+    }
+  }
+}
